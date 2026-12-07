@@ -1,10 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { useCursor } from '../../context/CursorContext';
 
 const About: React.FC = () => {
-  const { setIsHovering } = useCursor();
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1
@@ -270,7 +268,7 @@ const About: React.FC = () => {
               custom={0}
               className="text-2xl md:text-3xl font-semibold mb-4"
             >
-              Code Craftsman & Problem Solver <span className="text-primary-500">@</span> iCET | OUSL
+              Code Craftsman & Problem Solver <span className="text-primary-500">@</span> Navitsa Technologies | Saegis University
             </motion.div>
             
             <motion.p
@@ -278,7 +276,7 @@ const About: React.FC = () => {
               custom={1}
               className="text-dark-600 dark:text-light-300 mb-6"
             >
-              I transform ideas into elegant code. As a passionate Full-Stack Developer, I specialize in building scalable applications using modern technologies. From crafting responsive frontends to architecting robust backends, I love every aspect of the development lifecycle.
+              I'm a Full-Stack Associate Software Engineer at Navitsa Technologies, building scalable applications with Java, Spring Boot, React and Angular. I work across monolithic and microservices systems, applying layered architecture and MVC patterns, and I enjoy every part of the development lifecycle, from responsive frontends to cloud-deployed backends.
             </motion.p>
             
             <motion.p
@@ -306,8 +304,6 @@ const About: React.FC = () => {
                 <div 
                   key={index}
                   className="card-glass p-4 rounded-xl text-center transition-transform duration-300 hover:scale-105"
-                  onMouseEnter={() => setIsHovering(true)}
-                  onMouseLeave={() => setIsHovering(false)}
                 >
                   <div className={`w-12 h-12 mx-auto mb-3 rounded-full bg-gradient-to-br ${stack.color} flex items-center justify-center text-white`}>
                     {stack.icon}

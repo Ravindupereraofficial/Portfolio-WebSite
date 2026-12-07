@@ -2,12 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Typewriter from 'typewriter-effect';
 import { ArrowDown, FileDown, Eye } from 'lucide-react';
-import { useCursor } from '../../context/CursorContext';
 
 
 
 const Hero: React.FC = () => {
-  const { setIsHovering } = useCursor();
 
   return (
     <section 
@@ -70,7 +68,8 @@ const Hero: React.FC = () => {
               <Typewriter
                 options={{
                   strings: [
-                    "Full-Stack Developer", 
+                    "Associate Software Engineer",
+                    "Full-Stack Developer",
                     "Java Enthusiast", 
                     "Innovator"
                   ],
@@ -98,8 +97,6 @@ const Hero: React.FC = () => {
               <a 
                 href="https://drive.google.com/file/d/1rN0tvUV7clcj0X7aTd_GMunonxdFfNv1/view?usp=sharing" 
                 className="btn-primary flex items-center gap-2"
-                onMouseEnter={() => setIsHovering(true)}
-                onMouseLeave={() => setIsHovering(false)}
               >
                 <FileDown size={18} />
                 Download CV
@@ -107,8 +104,6 @@ const Hero: React.FC = () => {
               <a 
                 href="#projects" 
                 className="btn-secondary flex items-center gap-2"
-                onMouseEnter={() => setIsHovering(true)}
-                onMouseLeave={() => setIsHovering(false)}
               >
                 <Eye size={18} />
                 See Projects

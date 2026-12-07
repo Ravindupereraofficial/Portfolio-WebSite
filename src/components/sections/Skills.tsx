@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { useCursor } from '../../context/CursorContext';
 
 type Skill = {
   name: string;
@@ -13,7 +12,6 @@ type Skill = {
 };
 
 const Skills: React.FC = () => {
-  const { setIsHovering } = useCursor();
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1
@@ -116,6 +114,14 @@ const Skills: React.FC = () => {
       color: 'from-yellow-400 to-orange-500',
       description: 'ES6+ features & asynchronous programming'
     },
+    {
+      name: 'TypeScript',
+      level: 85,
+      category: 'Frontend',
+      icon: <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" className="w-8 h-8" />,
+      color: 'from-blue-500 to-blue-700',
+      description: 'Type-safe frontend & backend development'
+    },
     { 
       name: 'Tailwind CSS', 
       level: 88, 
@@ -167,6 +173,22 @@ const Skills: React.FC = () => {
       icon: <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" className="w-8 h-8" />, 
       color: 'from-green-600 to-green-800',
       description: 'NoSQL document storage & aggregation'
+    },
+    {
+      name: 'SQL Server',
+      level: 80,
+      category: 'Database',
+      icon: <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="SQL Server" className="w-8 h-8" />,
+      color: 'from-red-500 to-red-700',
+      description: 'Enterprise relational databases & query tuning'
+    },
+    {
+      name: 'Supabase',
+      level: 80,
+      category: 'Database',
+      icon: <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" alt="Supabase" className="w-8 h-8" />,
+      color: 'from-emerald-400 to-green-600',
+      description: 'Postgres backend with real-time updates'
     },
 
     // DevOps & Tools
@@ -394,8 +416,6 @@ const Skills: React.FC = () => {
               }`}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.95 }}
-              onMouseEnter={() => setIsHovering(true)}
-              onMouseLeave={() => setIsHovering(false)}
             >
               {category}
             </motion.button>
@@ -418,11 +438,9 @@ const Skills: React.FC = () => {
                 variants={skillCardVariants}
                 className="group relative"
                 onMouseEnter={() => {
-                  setIsHovering(true);
                   setHoveredSkill(skill.name);
                 }}
                 onMouseLeave={() => {
-                  setIsHovering(false);
                   setHoveredSkill(null);
                 }}
               >

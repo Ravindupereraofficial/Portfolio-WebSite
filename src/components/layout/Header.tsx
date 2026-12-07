@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Moon, Sun, Menu, X, Code } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
-import { smoothScrollTo } from '../../utils/scrollUtils';
 
 const Header: React.FC = () => {
   const { darkMode, toggleDarkMode } = useTheme();
@@ -10,9 +9,11 @@ const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
-  // Handle smooth scroll to section with enhanced easing
+  // Smooth scroll to section, offset for the fixed header
   const scrollToSection = (sectionId: string) => {
-    smoothScrollTo(sectionId, 80, 800);
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
   };
 
   // Navigation links

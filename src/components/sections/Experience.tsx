@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Briefcase, Calendar, MapPin, ExternalLink, ChevronRight, Award, Users, Code, Zap } from 'lucide-react';
-import { useCursor } from '../../context/CursorContext';
 
 type ExperienceItem = {
   title: string;
@@ -19,7 +18,6 @@ type ExperienceItem = {
 }; 
 
 const Experience: React.FC = () => {
-  const { setIsHovering } = useCursor();
   const [expandedCard, setExpandedCard] = useState<number | null>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -70,33 +68,51 @@ const Experience: React.FC = () => {
 
   const experiences: ExperienceItem[] = [
     {
-      title: "Trainee Software Engineer",
-      company: "Navitsa Technology (Pvt) Ltd",
-      period: "November 2025 – Present",
-      location: "Maharagama - Sri Lanka",
+      title: "Associate Software Engineer",
+      company: "Navitsa Technologies Pvt. Ltd.",
+      period: "June 2026 – Present",
+      location: "Maharagama, Sri Lanka",
       type: "full-time",
       icon: <Briefcase className="w-5 h-5" />,
       color: "from-teal-500 to-cyan-600",
       description: [
-        "Developing and maintaining real-world applications using modern web technologies and frameworks in a collaborative environment.",
-        "Contributing to both frontend and backend development with a focus on code quality and best practices.",
-        "Implementing features following software development lifecycle standards with emphasis on testing and optimization.",
-        "Working with cross-functional teams to deliver scalable and maintainable solutions.",
-        "Continuously learning and applying new technologies and design patterns in practical projects."
+        "Designed and implemented end-to-end features across monolithic and microservices architectures, taking greater ownership of module design and delivery.",
+        "Collaborated with cross-functional teams to translate business requirements into scalable technical solutions.",
+        "Participated in code reviews and contributed to technical decisions on system design and architecture."
       ],
-      technologies: ["React","Spring Boot","Azure","Angular", "Node.js", ],
+      technologies: ["Java", "Spring Boot", "Angular", "React", "SQL Server", "Kafka", "Docker", "Azure DevOps"],
       achievements: [
-        "Delivered multiple projects on time",
-        "Improved code quality standards",
-        "Enhanced development workflow"
+        "Owned module design and delivery end to end",
+        "Contributed to system design and architecture decisions",
+        "Worked across monolithic and microservices systems"
+      ]
+    },
+    {
+      title: "Software Engineering Intern",
+      company: "Navitsa Technologies Pvt. Ltd.",
+      period: "October 2025 – June 2026",
+      location: "Maharagama, Sri Lanka",
+      type: "internship",
+      icon: <Users className="w-5 h-5" />,
+      color: "from-cyan-500 to-sky-600",
+      description: [
+        "Built responsive user interfaces and supported backend services for business workflows.",
+        "Managed databases and improved application performance.",
+        "Deployed applications and implemented asynchronous communication for scalable systems."
+      ],
+      technologies: ["React", "Angular", "Spring Boot", "Azure", "CI/CD", "Kafka"],
+      achievements: [
+        "Shipped responsive UIs for business workflows",
+        "Improved database and application performance",
+        "Implemented asynchronous messaging for scalability"
       ]
     },
     {
       title: "Intern Software Engineer",
       company: "SYIGEN (Pvt) Ltd",
-      period: "July 2025 – November 2025 ",
+      period: "July 2025 – November 2025",
       location: "Colombo, Sri Lanka",
-      type: "full-time",
+      type: "internship",
       icon: <Briefcase className="w-5 h-5" />,
       color: "from-blue-500 to-indigo-600",
       description: [
@@ -233,8 +249,6 @@ const Experience: React.FC = () => {
                 animate={inView ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: index % 2 === 0 ? -50 : 50, y: 20 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
                 className={`relative flex items-center mb-12 ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}
-                onMouseEnter={() => setIsHovering(true)}
-                onMouseLeave={() => setIsHovering(false)}
               >
                 {/* Timeline Dot with Animation */}
                 <div className="absolute left-1/2 transform -translate-x-1/2 z-20 hidden lg:block">
@@ -435,8 +449,6 @@ const Experience: React.FC = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
-            onMouseEnter={() => setIsHovering(true)}
-            onMouseLeave={() => setIsHovering(false)}
           >
             Download Resume
             <ExternalLink className="w-5 h-5 ml-2" />

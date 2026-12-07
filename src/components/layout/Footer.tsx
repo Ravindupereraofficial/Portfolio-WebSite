@@ -1,10 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
-import { useCursor } from '../../context/CursorContext';
 
 const Footer: React.FC = () => {
-  const { setIsHovering } = useCursor();
   
   const scrollToTop = () => {
     window.scrollTo({
@@ -60,8 +58,6 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="p-2 rounded-full bg-light-300 dark:bg-dark-600 hover:bg-primary-500 dark:hover:bg-primary-500 text-dark-800 hover:text-white dark:text-light-200 transition-colors duration-300"
                 aria-label={link.name}
-                onMouseEnter={() => setIsHovering(true)}
-                onMouseLeave={() => setIsHovering(false)}
               >
                 {link.icon}
               </a>
@@ -78,8 +74,6 @@ const Footer: React.FC = () => {
         onClick={scrollToTop}
         className="fixed bottom-6 right-6 p-3 rounded-full bg-primary-500 text-white shadow-lg hover:bg-primary-600 transition-colors duration-300"
         aria-label="Scroll to top"
-        onMouseEnter={() => setIsHovering(true)}
-        onMouseLeave={() => setIsHovering(false)}
       >
         <ArrowUp size={20} />
       </motion.button>

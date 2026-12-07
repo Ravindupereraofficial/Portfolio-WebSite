@@ -2,11 +2,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Send, MapPin, Phone, Mail, CheckCircle } from 'lucide-react';
-import { useCursor } from '../../context/CursorContext';
 import emailjs from '@emailjs/browser'; // Using the newer package
 
 const Contact: React.FC = () => {
-  const { setIsHovering } = useCursor();
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1
@@ -217,8 +215,6 @@ const Contact: React.FC = () => {
                         className="form-input"
                         value={formData.name}
                         onChange={handleChange}
-                        onMouseEnter={() => setIsHovering(true)}
-                        onMouseLeave={() => setIsHovering(false)}
                       />
                     </div>
                     <div>
@@ -232,8 +228,6 @@ const Contact: React.FC = () => {
                         className="form-input"
                         value={formData.email}
                         onChange={handleChange}
-                        onMouseEnter={() => setIsHovering(true)}
-                        onMouseLeave={() => setIsHovering(false)}
                       />
                     </div>
                   </div>
@@ -249,8 +243,6 @@ const Contact: React.FC = () => {
                       className="form-input"
                       value={formData.subject}
                       onChange={handleChange}
-                      onMouseEnter={() => setIsHovering(true)}
-                      onMouseLeave={() => setIsHovering(false)}
                     />
                   </div>
                   
@@ -265,8 +257,6 @@ const Contact: React.FC = () => {
                       className="form-input resize-none"
                       value={formData.message}
                       onChange={handleChange}
-                      onMouseEnter={() => setIsHovering(true)}
-                      onMouseLeave={() => setIsHovering(false)}
                     ></textarea>
                   </div>
                   
@@ -276,8 +266,6 @@ const Contact: React.FC = () => {
                     className="btn-primary w-full flex items-center justify-center gap-2"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    onMouseEnter={() => setIsHovering(true)}
-                    onMouseLeave={() => setIsHovering(false)}
                   >
                     {formStatus === 'submitting' ? (
                       <span>Sending...</span>
@@ -314,8 +302,6 @@ const Contact: React.FC = () => {
                     animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                     transition={{ duration: 0.3, delay: 0.5 + index * 0.1 }}
                     className="flex items-start"
-                    onMouseEnter={() => setIsHovering(true)}
-                    onMouseLeave={() => setIsHovering(false)}
                   >
                     <div className="w-12 h-12 rounded-lg bg-light-300 dark:bg-dark-600 flex items-center justify-center mr-4 shrink-0">
                       {info.icon}

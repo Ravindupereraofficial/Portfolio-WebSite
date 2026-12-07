@@ -2,13 +2,12 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Github, ExternalLink } from 'lucide-react';
-import { useCursor } from '../../context/CursorContext';
 
 type Project = {
   id: number;
   title: string;
   description: string;
-  image: string;
+  image?: string;
   category: string[];
   technologies: string[];
   github?: string;
@@ -16,7 +15,6 @@ type Project = {
 };
 
 const Projects: React.FC = () => {
-  const { setIsHovering } = useCursor();
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1
@@ -24,31 +22,45 @@ const Projects: React.FC = () => {
 
   const projects: Project[] = [
     {
+      id: 2,
+      title: 'Promender – Property Safety Compliance Platform (Australia)',
+      description: 'Full-stack web platform that streamlines property safety compliance for landlords and property managers. Spring Boot backend exposing RESTful APIs for service management and business logic, with service-based workflows for electrical inspections, gas safety checks and smoke alarm compliance. Clean, responsive and accessible frontend, deployed on Microsoft Azure with CI/CD pipelines for automated build, testing and deployment.',
+      image: 'https://res.cloudinary.com/dtol8lk5b/image/upload/v1774724880/Neon_Retro_Stars_Marketing_Mockup_Website_Instagram_Post_1_upexdp.png',
+      category: ['Frontend', 'Full-Stack'],
+      technologies: ['React', 'Spring Boot', 'Azure', 'CI/CD'],
+      live: '#'
+    },
+    {
+      id: 9,
+      title: 'AME – Finance System',
+      description: 'Microservices architecture built with Spring Boot, Angular and SQL Server, containerized with Docker and deployed through Azure CI/CD. Includes a shared authentication service, Kafka-based event streaming for secure asynchronous inter-service communication, and a real-time dashboard for monitoring live financial data.',
+      category: ['Full-Stack', 'Backend'],
+      technologies: ['Spring Boot', 'Angular', 'SQL Server', 'Docker', 'Kafka', 'Azure DevOps', 'Microservices']
+    },
+    {
       id: 1,
-      title: 'VeTest Vehicle Inspection (Singapore)',
-      description: 'Centralized vehicle inspection management system connecting governmental licensing databases with inspection facilities. Manages end-to-end vehicle inspection processes including vehicle profiling, inspection lane assignment, automated and visual testing, and certificate issuance in compliance with road safety regulations.',
+      title: 'VeTest Vehicle Inspection System (Singapore)',
+      description: 'Centralized system integrating governmental licensing databases with vehicle inspection centers. Manages end-to-end inspection workflows including vehicle registration, profiling and inspection scheduling, inspection lane assignment, and both automated and manual (visual) testing. Generates and issues secure certificates aligned with road safety and regulatory standards, improving efficiency, accuracy and compliance in large-scale inspection operations.',
       image: 'https://res.cloudinary.com/dtol8lk5b/image/upload/v1774722181/Neon_Retro_Stars_Marketing_Mockup_Website_Instagram_Post_etqxaw.png',
       category: ['Full-Stack'],
-      technologies: [ 'Spring Boot',],
+      technologies: ['Spring Boot'],
       github: 'https://www.navitsa.com/products/application-software/vehicle-inspection-management-system/'
     },
     {
-  id: 3,
-  title: 'BOC Bank Digital Assistance & Feedback System',
-  description: 'QR-based ATM/CRM guidance system, a feedback app and a secure admin dashboard with real-time analytics.',
-  image: 'https://res.cloudinary.com/dtol8lk5b/image/upload/v1749293079/Neon_Retro_Stars_Marketing_Mockup_Website_Instagram_Post_4_maeagv.png',
-  category: ['Full-Stack'],
-  technologies: ['React', 'Supabase', 'Chart.js'],
-  github: '#' 
-},
+      id: 3,
+      title: 'BOC Bank Digital Assistance & Feedback System',
+      description: 'Built as a team of three: three fully responsive web apps now in active use at the BOC Bank Monaragala Branch. A QR-based guidance system with mobile-friendly ATM/CRM tutorials, a feedback app where customers rate services by scanning section-specific QR codes (stored in Supabase), and a secure manager-only admin dashboard with real-time Chart.js analytics.',
+      image: 'https://res.cloudinary.com/dtol8lk5b/image/upload/v1749293079/Neon_Retro_Stars_Marketing_Mockup_Website_Instagram_Post_4_maeagv.png',
+      category: ['Full-Stack'],
+      technologies: ['React', 'Supabase', 'Chart.js'],
+      github: '#'
+    },
     {
-      id: 2,
-      title: 'Promender – Property Safety Compliance Platform',
-      description: 'Modern web platform for streamlining property safety compliance for landlords and property managers in Australia. Features service-based compliance system for electrical inspections, gas safety checks, and smoke alarm compliance. Includes clean responsive UI, service selection with cost calculation, and professional landing pages with strong UX principles.',
-      image: 'https://res.cloudinary.com/dtol8lk5b/image/upload/v1774724880/Neon_Retro_Stars_Marketing_Mockup_Website_Instagram_Post_1_upexdp.png',
-      category: ['Frontend', 'Full-Stack'],
-      technologies: ['React', 'Spring Boot', 'Azure', 'CICD'],
-      live: '#'
+      id: 10,
+      title: 'QR-Based Lane Mechanism – IoT & Software Integration',
+      description: 'IoT-based QR lane automation system integrating embedded hardware with backend services. Includes a React Native app for real-time lane data monitoring, a Java data sync service across multiple databases, and C++/JavaFX modules for hardware control with Zebra printers and scanners.',
+      category: ['Full-Stack', 'Backend'],
+      technologies: ['Spring Boot', 'React Native', 'JavaFX', 'C++', 'IoT', 'MySQL', 'Zebra Printers/Scanners']
     },
         {
       id: 4,
@@ -160,8 +172,6 @@ const Projects: React.FC = () => {
                 }`}
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.97 }}
-                onMouseEnter={() => setIsHovering(true)}
-                onMouseLeave={() => setIsHovering(false)}
               >
                 {category}
               </motion.button>
@@ -181,16 +191,20 @@ const Projects: React.FC = () => {
               {/* ...existing code for each project card... */}
               <div 
                 className="card-glass overflow-hidden group relative transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:border-primary-500/60 hover:ring-2 hover:ring-primary-400/30"
-                onMouseEnter={() => setIsHovering(true)}
-                onMouseLeave={() => setIsHovering(false)}
               >
                 {/* ...existing code for image, overlays, and details... */}
                 <div className="relative overflow-hidden h-52 sm:h-64">
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
-                  />
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center p-6 text-center bg-gradient-to-br from-primary-500 to-indigo-700 transition-transform duration-700 group-hover:scale-110">
+                      <span className="text-white text-xl sm:text-2xl font-bold leading-snug">{project.title}</span>
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-4 flex items-end">
                     <div className="flex gap-3">
                       {project.github && (
